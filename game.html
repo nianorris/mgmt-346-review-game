@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MGMT 346 Review Game</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f7f7f7;
+        text-align: center;
+        padding: 20px;
+    }
+    h1 { color: #4B0082; }
+    #card {
+        background: #fff;
+        border: 2px solid #4B0082;
+        border-radius: 10px;
+        padding: 20px;
+        width: 70%;
+        margin: 20px auto;
+        box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        white-space: pre-line; /* preserves line breaks */
+        text-align: left;
+        font-size: 18px;
+    }
+    #category {
+        font-weight: bold;
+        margin-bottom: 10px;
+        text-align: center;
+        font-size: 20px;
+    }
+    button {
+        background-color: #4B0082;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    button:hover {
+        background-color: #7B68EE;
+    }
+</style>
+</head>
+<body>
+
+<h1>MGMT 346 Review Game</h1>
+<div id="card">
+    <div id="category">Category: -</div>
+    <div id="question">Press "Draw Card" to start!</div>
+</div>
+<button onclick="drawCard()">Draw Card</button>
+
+<script>
+const cards = [
+  // Routine Messages
+  {category: "Routine Messages", question: `Rewrite this subject line professionally:\n'Stuff You Need.'`},
+  {category: "Routine Messages", question: `Which is the best email opening for professional communication?\nA) Hey everyone\nB) Hi Finance Club Members\nC) Yo team`},
+  {category: "Routine Messages", question: `How can you make an email easy to scan for key info?\nA) Long paragraphs\nB) Bullet points and headings\nC) Only one sentence`},
+  {category: "Routine Messages", question: `Rewrite: 'Send me your report ASAP.'`},
+  {category: "Routine Messages", question: `Where is the best place to include detailed instructions in an email?\nA) Beginning\nB) Middle\nC) Closing`},
+  {category: "Routine Messages", question: `True or False: Yellow highlighting is recommended to emphasize key info.`},
+  {category: "Routine Messages", question: `Write a short subject line to announce new merch to club members.`},
+  {category: "Routine Messages", question: `How many emails should you send if you have a meeting change and a merch announcement, and why?`},
+
+  // Six Cs
+  {category: "Six Cs", question: `Name all Six Cs of professional communication.`},
+  {category: "Six Cs", question: `Which C emphasizes politeness and respect?`},
+  {category: "Six Cs", question: `Which C ensures the message is brief and to the point?`},
+  {category: "Six Cs", question: `Provide an example of a clear message in a professional email.`},
+  {category: "Six Cs", question: `Why is conciseness important in professional communication?`},
+  {category: "Six Cs", question: `True or False: Courtesy is optional in written communication as long as the message is clear.`},
+  {category: "Six Cs", question: `Which C focuses on logical organization and structure of a message?`},
+  {category: "Six Cs", question: `Give an example of how correctness applies to email communication.`},
+
+  // Bad News
+  {category: "Bad News", question: `Client order delayed 3 days. Write 2–3 sentences using the Bad News Sandwich.`},
+  {category: "Bad News", question: `Rewrite to be more positive: 'Because employees don’t like to show up, everyone must do 5 hours of overtime.'`},
+  {category: "Bad News", question: `Provide an example of softening bad news using passive voice.`},
+  {category: "Bad News", question: `When giving bad news, why is offering an alternative recommended?`},
+  {category: "Bad News", question: `True or False: The best approach is to state bad news immediately and bluntly.`},
+  {category: "Bad News", question: `Scenario: You cannot approve a leave request. Write a 2-sentence email maintaining goodwill.`},
+  {category: "Bad News", question: `Which of these is most professional?\nA) No refund for you\nB) Unfortunately we cannot process a refund, but can offer store credit\nC) Refunds not allowed`},
+  {category: "Bad News", question: `Explain why a buffer is useful when delivering bad news in emails.`},
+
+  // Courtesy
+  {category: "Courtesy", question: `Rank from most courteous to least: 'Submit report today', 'Please submit report today', 'I need you to submit', 'Could you submit report today'.`},
+  {category: "Courtesy", question: `Rewrite: 'Submit the report today.' Make it more courteous.`},
+  {category: "Courtesy", question: `Provide an example of a polite request to a coworker.`},
+  {category: "Courtesy", question: `Why does courtesy matter in professional communication? Give one example.`},
+  {category: "Courtesy", question: `True or False: Courtesy only matters in spoken communication.`},
+  {category: "Courtesy", question: `Which sentence demonstrates better courtesy?\nA) Send this now\nB) Could you please send this?`},
+  {category: "Courtesy", question: `Rewrite a directive to make it sound more positive and polite.`},
+  {category: "Courtesy", question: `Explain how tone in an email can affect workplace relationships.`},
+
+  // Active/Passive
+  {category: "Active/Passive Voice", question: `Identify the voice and rewrite: 'The budget was approved by the manager yesterday.'`},
+  {category: "Active/Passive Voice", question: `Identify the voice and rewrite: 'The accounting team submitted the report on Monday.'`},
+  {category: "Active/Passive Voice", question: `Rewrite in passive voice: 'The team completed the project early.'`},
+  {category: "Active/Passive Voice", question: `Rewrite in active voice: 'Mistakes were made in the report.'`},
+  {category: "Active/Passive Voice", question: `Identify the voice: 'Our marketing department is launching a new campaign.'`},
+  {category: "Active/Passive Voice", question: `Rewrite in opposite voice: 'You sent the invoice late.'`},
+  {category: "Active/Passive Voice", question: `True or False: Active voice is always more effective than passive.`},
+  {category: "Active/Passive Voice", question: `Rewrite in passive voice: 'The CEO will review the plan tomorrow.'`}
+];
+
+let usedCards = [];
+
+function drawCard() {
+    if (usedCards.length === cards.length) {
+        alert("All cards have been drawn! Resetting deck.");
+        usedCards = [];
+    }
+    let index;
+    do {
+        index = Math.floor(Math.random() * cards.length);
+    } while (usedCards.includes(index));
+    
+    usedCards.push(index);
+    
+    const card = cards[index];
+    document.getElementById("category").textContent = "Category: " + card.category;
+    document.getElementById("question").textContent = card.question;
+}
+</script>
+
+</body>
+</html>
